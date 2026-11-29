@@ -267,3 +267,10 @@ data/warehouse/
 
 # Keep synthetic raw source data
 !data/raw/
+# FINTECH 360 BIG DATA generated outputs
+data/big_data/parquet/
+data/big_data/curated/
+data/big_data/staging/
+data/big_data/output/
+logs/
+*.crc
