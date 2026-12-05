@@ -267,3 +267,50 @@ data/warehouse/
 
 # Keep synthetic raw source data
 !data/raw/
+
+# FINTECH 360 BIG DATA runtime and generated data
+data/big_data/parquet/
+data/big_data/curated/
+data/big_data/staging/
+data/big_data/output/
+data/big_data/input/
+data/big_data/incremental/
+data/big_data/state/
+data/big_data/quarantine/
+
+# Keep synthetic schema validation fixtures
+!data/big_data/schema_tests/
+!data/big_data/schema_tests/*.csv
+
+# Logs and Hadoop checksum files
+logs/
+*.crc
+
+# Local development backups and historical manifests
+backups/
+*_before_*.py
+*_before_*.json
+
+
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# FINTECH 360 BIG DATA candidate and historical files
+10_incremental_upi_ingestion_candidate.py
+10_incremental_upi_ingestion_conflict_aware*.py
+src/big_data/ingestion/*candidate*.py
+src/big_data/ingestion/*.backup_*
+src/big_data/ingestion/*.before_*
+
+# Local diagnostic helpers
+check_filesystem.py
+inspect_upi_quarantine.py
+
+# Local generated UPI metadata test artifacts
+.test_incremental_upi_metadata_validation/
+
+# Truncated local candidate artifact
+src/big_data/ingestion/10_incremental_upi_ingestion_candidat

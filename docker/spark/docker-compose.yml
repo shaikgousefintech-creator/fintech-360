@@ -1,0 +1,39 @@
+services:
+  spark-master:
+    image: spark:4.3.0-scala2.13-java17-python3-ubuntu
+    container_name: fintech360-spark-master
+    command:
+      - /opt/spark/bin/spark-class
+      - org.apache.spark.deploy.master.Master
+    environment:
+      SPARK_MASTER_HOST: spark-master
+    ports:
+      - "8080:8080"
+      - "7077:7077"
+    volumes:
+      - ../../:/workspace/fintech-360
+    networks:
+      - fintech360-spark
+
+  spark-worker:
+    image: spark:4.3.0-scala2.13-java17-python3-ubuntu
+    container_name: fintech360-spark-worker
+    command:
+      - /opt/spark/bin/spark-class
+      - org.apache.spark.deploy.worker.Worker
+      - spark://spark-master:7077
+    depends_on:
+      - spark-master
+    environment:
+      SPARK_WORKER_CORES: 4
+      SPARK_WORKER_MEMORY: 3g
+    ports:
+      - "8081:8081"
+    volumes:
+      - ../../:/workspace/fintech-360
+    networks:
+      - fintech360-spark
+
+networks:
+  fintech360-spark:
+    driver: bridge
