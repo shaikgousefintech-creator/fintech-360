@@ -314,3 +314,8 @@ inspect_upi_quarantine.py
 
 # Truncated local candidate artifact
 src/big_data/ingestion/10_incremental_upi_ingestion_candidat
+
+# FINTECH 360 BIG DATA generated data layers
+data/big_data/bronze/
+data/big_data/silver/
+data/big_data/gold/
