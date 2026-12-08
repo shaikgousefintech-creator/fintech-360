@@ -1,6 +1,6 @@
 # FINTECH 360°
 
-### End-to-End Financial Data Engineering, Analytics & Business Intelligence Platform
+### End-to-End Financial Data Engineering, Big Data Analytics & Business Intelligence Platform
 
 **FINTECH 360°** is an end-to-end financial data engineering and business intelligence portfolio project that demonstrates how financial data can be ingested, validated, transformed, stored, analyzed, and presented through interactive dashboards.
 
@@ -11,7 +11,12 @@ The platform brings together four financial domains:
 - **Digital Gold** - Gold purchase, sale, holdings, and customer behavior analytics.
 - **Cash Loans** - Loan applications, disbursements, repayments, and credit risk analytics.
 
-The project uses synthetic financial data to demonstrate practical data engineering workflows without exposing real customer or financial information.
+The project combines two complementary platforms:
+
+- **Core Data Engineering:** Python, Pandas, SQL, SQLite, data quality checks, analytical marts, and dashboards.
+- **BIG DATA:** Docker-based Apache Spark, Bronze-Silver-Gold data layers, Parquet storage, incremental UPI ingestion, validation, recovery, and engineering monitoring.
+
+All datasets are synthetic and created for demonstration purposes.
 
 ---
 
@@ -26,52 +31,102 @@ The project uses synthetic financial data to demonstrate practical data engineer
 - Automated testing using Pytest.
 - Interactive Streamlit dashboards with Plotly visualizations.
 - Unified executive overview for cross-domain performance monitoring.
+- Apache Spark processing environment using Docker Compose.
+- Bronze, Silver, and Gold data lake layers with Parquet storage.
+- Domain-specific BIG DATA ingestion, transformation, analytics, and validation.
+- Incremental UPI ingestion with batch tracking, checksum verification, and duplicate detection.
+- Quarantine handling and recovery mechanisms for reliable ingestion.
+- Configured 17-stage unified BIG DATA pipeline with stage-level execution logging.
+- Spark integration tests covering batch processing, recovery, and data integrity.
+- BIG DATA Engineering Control Center for pipeline and data-layer monitoring.
 
 ## Technology Stack
 
 | Area | Technologies |
 |---|---|
-| Programming | Python 3.12 |
-| Data Processing | Pandas |
+| Programming | Python |
+| Data Processing | Pandas, Apache Spark, PySpark |
 | Database | SQLite |
-| Query Language | SQL |
+| Query Language | SQL, Spark SQL |
+| Big Data Storage | Parquet, Bronze-Silver-Gold data layers |
+| Distributed Processing | Docker, Docker Compose, Spark Master and Worker |
 | Visualization | Streamlit, Plotly |
-| Testing | Pytest |
+| Testing | Pytest, Spark integration tests |
 | Version Control | Git, GitHub |
 
 ## Platform Architecture
 
-FINTECH 360° follows a structured data engineering workflow:
+FINTECH 360° combines the core data engineering platform with a Docker-based Apache Spark BIG DATA platform across all four financial domains.
+
+### Core Data Engineering Architecture
 
 ```text
-             Synthetic Financial Data
-                       |
-                       v
-                 Data Ingestion
-                       |
-                       v
-                Data Quality Checks
-                       |
-                       v
-               Data Transformation
-                       |
-                       v
-              SQLite Data Warehouse
-                       |
-                       v
-              SQL Analytical Marts
-                       |
-                       v
-             Python Analytics Layer
-                       |
-                       v
-              Business Insights
-                       |
-                       v
-             Interactive Dashboards
+Synthetic Financial Data
+          |
+          v
+    Data Ingestion
+          |
+          v
+  Data Quality Checks
+          |
+          v
+  Data Transformation
+          |
+          v
+ SQLite Data Warehouse
+          |
+          v
+  SQL Analytical Marts
+          |
+          v
+ Python Analytics Layer
+          |
+          v
+ Interactive Dashboards
 ```
 
-Each business domain has its own data pipeline, quality checks, analytical models, and dashboard, while the platform brings the results together through a unified executive overview.
+### BIG DATA Architecture
+
+```text
+Synthetic Domain Datasets
+          |
+          v
+    Data Ingestion
+          |
+          v
+  BRONZE Layer (Raw)
+          |
+          v
+  SILVER Layer (Cleaned)
+          |
+          v
+   GOLD Layer (Analytics)
+          |
+          v
+  Curated Parquet Outputs
+          |
+          v
+ Validation and Reconciliation
+          |
+          v
+ Unified Pipeline Monitoring
+          |
+          v
+ BIG DATA Streamlit Dashboard
+```
+
+### BIG DATA Processing Environment
+
+- Docker Compose-based Apache Spark master and worker services.
+- PySpark for distributed data processing and transformations.
+- Parquet for columnar data storage.
+- Bronze, Silver, and Gold data layers.
+- Incremental UPI ingestion with batch tracking and checksum verification.
+- Duplicate detection, rejected-record handling, quarantine, and recovery mechanisms.
+- A configured 17-stage unified pipeline covering UPI, Mutual Funds, Digital Gold, and Cash Loans.
+- Stage-level execution logging and a Data Engineering Control Center.
+
+Each financial domain has its own ingestion, transformation, validation, and analytical workflows. The unified platform brings these outputs together for business intelligence and engineering monitoring.
 
 ## Portfolio Overview
 
@@ -500,9 +555,11 @@ The application opens the FINTECH 360° Overview dashboard, from which users can
 
 ## Pipeline Execution and Testing
 
+### Core FINTECH 360° Platform
+
 Each domain has its own documented pipeline execution process.
 
-Refer to the relevant execution guide before running a domain pipeline:
+Refer to the relevant execution guide:
 
 - [UPI Pipeline Execution](docs/UPI_PIPELINE_EXECUTION.md)
 - [Mutual Funds Pipeline Execution](docs/MUTUAL_FUNDS_PIPELINE_EXECUTION.md)
@@ -510,11 +567,66 @@ Refer to the relevant execution guide before running a domain pipeline:
 - [Cash Loans Pipeline Execution](docs/CASH_LOANS_PIPELINE_EXECUTION.md)
 - [FINTECH 360° Execution Guide](docs/FINTECH_360_EXECUTION_GUIDE.md)
 
-Run the automated test suite:
+Launch the original unified dashboard:
+
+```bash
+python -m streamlit run src/dashboard/app.py
+```
+
+### FINTECH 360° BIG DATA Platform
+
+**Prerequisites**
+
+- Python and project dependencies installed.
+- Docker Desktop or Docker Engine installed and running.
+- Docker Compose available.
+- Access to the project directory from the Docker environment.
+
+**1. Start the Spark environment**
+
+```bash
+docker compose -f docker/spark/docker-compose.yml up -d
+```
+
+**2. Execute the unified BIG DATA pipeline**
+
+```bash
+python src/big_data/run_fintech360_big_data_pipeline.py
+```
+
+The configured pipeline contains 17 stages across UPI Payments, Mutual Funds, Digital Gold, and Cash Loans. It runs ingestion, transformations, validations, and analytics.
+
+**3. Launch the BIG DATA dashboard**
+
+```bash
+python -m streamlit run src/big_data/dashboard/app.py
+```
+
+The dashboard is available locally at:
+
+`http://localhost:8501`
+
+It includes domain intelligence views and a Data Engineering Control Center for pipeline and data-layer monitoring.
+
+**4. Stop the Spark environment**
+
+```bash
+docker compose -f docker/spark/docker-compose.yml down
+```
+
+### Automated Testing
+
+Run the core Python test suite:
 
 ```bash
 python -m pytest tests/ -v
 ```
+
+The BIG DATA implementation also includes Spark integration test scripts under:
+
+`integration_tests/big_data/`
+
+Run individual integration scripts in the configured Spark Docker environment.
 
 ---
 
@@ -540,26 +652,57 @@ Each domain has dedicated documentation describing its validation rules and qual
 
 # Monitoring and Logging
 
-Python logging is used to record pipeline execution information, including:
+The platform includes execution logging and monitoring for both the core data engineering workflows and the BIG DATA pipelines.
+
+### Core Pipeline Logging
 
 - Pipeline execution start and completion.
-- Individual pipeline stages.
-- Stage execution details.
+- Individual pipeline stages and execution details.
 - Failed stages and error information.
 - Execution summaries.
 
-Pipeline logs are maintained within the project's logs directory.
+### BIG DATA Pipeline Monitoring
+
+The unified BIG DATA orchestrator provides:
+
+- Unique run ID for each pipeline execution.
+- Stage-level execution status and duration.
+- Success and failure tracking.
+- Execution logs for pipeline troubleshooting.
+- Final pipeline execution summary.
+- Logs stored under `logs/big_data/`.
+
+The BIG DATA Engineering Control Center provides visibility into:
+
+- Latest unified pipeline execution status.
+- Stage-level passed and failed counts.
+- Pipeline execution duration and run ID.
+- Bronze, Silver, and Gold data-layer inventory.
+- Incremental UPI batch and manifest information.
+- Input, output, duplicate, rejected, and quarantined record metrics.
+
+### Monitoring Components
+
+- `src/big_data/monitoring/pipeline_log_parser.py`
+- `src/big_data/dashboard/control_center_data.py`
+- `src/big_data/dashboard/app.py`
+
+---
 
 # Future Enhancements
 
-Potential extensions to the platform include:
+Potential future extensions include:
 
-- Distributed data processing using Apache Spark.
-- Hadoop ecosystem integration.
-- Scalable data lake and Parquet storage.
-- Advanced orchestration and monitoring.
-- Cloud-based deployment.
-- Expanded analytics and reporting.
+- Cloud deployment of the BIG DATA platform.
+- Managed cloud data services and storage integration.
+- Advanced workflow orchestration and scheduling.
+- CI/CD automation for pipeline testing and deployment.
+- Expanded cross-domain analytics and reporting.
+- Production-oriented security, access control, and observability enhancements.
+
+The current implementation already includes Apache Spark processing, Docker-based Spark services, Parquet storage, Bronze-Silver-Gold data layers, pipeline monitoring, and a unified four-domain BIG DATA workflow.
+
+---
 
 # Disclaimer
 
