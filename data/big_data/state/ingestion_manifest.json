@@ -1,0 +1,106 @@
+{
+    "batches": {
+        "upi_batch_001": {
+            "batch_id": "upi_batch_001",
+            "input_file": "upi_batch_001.csv",
+            "checksum": "a75ede6423767153f9c78c6123cf8fdce657556957a7e88d835baad9e7165186",
+            "input_records": 5000,
+            "unique_records": 5000,
+            "new_records": 5000,
+            "duplicates_skipped": 0,
+            "output_records": 5000,
+            "status": "COMPLETED",
+            "completed_at": "2026-11-29T13:12:32.258705+00:00"
+        },
+        "upi_batch_002": {
+            "batch_id": "upi_batch_002",
+            "input_file": "upi_batch_002.csv",
+            "checksum": "ffe80e32a2aad90841e7e3615987859b4d1ab03d4a95bbf6b3ede7515a39b01d",
+            "input_records": 2500,
+            "unique_records": 2500,
+            "new_records": 2500,
+            "duplicates_skipped": 0,
+            "output_records": 2500,
+            "status": "COMPLETED",
+            "completed_at": "2026-11-29T13:12:58.208995+00:00"
+        },
+        "upi_batch_003": {
+            "batch_id": "upi_batch_003",
+            "input_file": "upi_batch_003.csv",
+            "checksum": "5cc9ed8e0959478e3aca2292a9d13f4730389dc4d5120b7e87d1e0ee588024f6",
+            "input_records": 2500,
+            "unique_records": 2500,
+            "new_records": 2500,
+            "duplicates_skipped": 0,
+            "output_records": 2500,
+            "status": "COMPLETED",
+            "completed_at": "2026-11-29T13:13:29.410065+00:00"
+        },
+        "upi_batch_004": {
+            "batch_id": "upi_batch_004",
+            "input_file": "upi_batch_004.csv",
+            "checksum": "7499f4ca2276befdfdfb07146a178aefedaf8f14822fc05b9a84958e2d1f5c2c",
+            "input_records": 5,
+            "unique_records": 5,
+            "new_records": 0,
+            "duplicates_skipped": 5,
+            "output_records": 0,
+            "status": "COMPLETED",
+            "completed_at": "2026-11-29T13:32:43.100529+00:00"
+        },
+        "upi_batch_005": {
+            "batch_id": "upi_batch_005",
+            "input_file": "upi_batch_005.csv",
+            "checksum": "5a0748c41822cb445087d6e4b2a21249075cf01339df68103b8421d465a35a79",
+            "input_records": 4,
+            "unique_records": 4,
+            "new_records": 2,
+            "duplicates_skipped": 2,
+            "output_records": 2,
+            "status": "COMPLETED",
+            "completed_at": "2026-11-29T13:56:10.663417+00:00"
+        },
+        "upi_batch_006": {
+            "batch_id": "upi_batch_006",
+            "input_file": "upi_batch_006.csv",
+            "checksum": "d54b8d79c6f027c3cbbcdcfa7f49dd35d1c023fd28f46207a97642b33b0b4e19",
+            "input_records": 2,
+            "unique_records": 2,
+            "rejected_records": 0,
+            "new_records": 1,
+            "duplicates_skipped": 1,
+            "output_records": 1,
+            "status": "COMPLETED",
+            "completed_at": "2026-11-29T14:16:14.684692+00:00"
+        },
+        "upi_batch_007": {
+            "batch_id": "upi_batch_007",
+            "input_file": "upi_batch_007.csv",
+            "checksum": "f5b27b86e5891bb5a866fb8c5e25210127ffe4d48aeecd0dd6eb2e7c876971ff",
+            "input_records": 1,
+            "unique_records": 1,
+            "rejected_records": 0,
+            "new_records": 1,
+            "duplicates_skipped": 0,
+            "output_records": 1,
+            "status": "COMPLETED",
+            "completed_at": "2026-11-30T10:55:07.884100+00:00"
+        },
+        "upi_batch_008": {
+            "batch_id": "upi_batch_008",
+            "input_file": "upi_batch_008.csv",
+            "checksum": "f1cc32293a6bc9aa9330c8272b015ae569454b91b97d6994ad5f0ff0cf270c02",
+            "input_records": 4,
+            "valid_records": 1,
+            "unique_records": 1,
+            "rejected_records": 3,
+            "quarantine_records": 3,
+            "quarantine_output_path": "/workspace/fintech-360/data/big_data/quarantine/upi_transactions/batch_id=upi_batch_008",
+            "new_records": 1,
+            "duplicates_skipped": 0,
+            "output_records": 1,
+            "status": "COMPLETED",
+            "completed_at": "2026-12-01T05:07:42.493618+00:00"
+        }
+    }
+}

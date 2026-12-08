@@ -1,0 +1,10 @@
+2026-12-08 04:32:28,822 | INFO | =================================================================
+2026-12-08 04:32:28,824 | INFO | FINTECH 360 DEGREE - UNIFIED BIG DATA PIPELINE
+2026-12-08 04:32:28,825 | INFO | Run ID: 5d9d0f04
+2026-12-08 04:32:28,827 | INFO | Started: 2026-12-08T04:32:28
+2026-12-08 04:32:28,828 | INFO | Project: /mnt/c/Users/Balaji/Documents/Projects/fintech-360
+2026-12-08 04:32:28,828 | INFO | Total stages: 17
+2026-12-08 04:32:28,829 | INFO | Log file: /mnt/c/Users/Balaji/Documents/Projects/fintech-360/logs/big_data/fintech360_unified_5d9d0f04.log
+2026-12-08 04:32:28,830 | INFO | =================================================================
+2026-12-08 04:32:28,831 | INFO | STAGE 1/17: UPI Legacy Bronze-to-Gold Pipeline
+2026-12-08 04:32:28,834 | INFO | Executing: /mnt/c/Users/Balaji/Documents/Projects/fintech-360/.venv-wsl/bin/python /mnt/c/Users/Balaji/Documents/Projects/fintech-360/src/big_data/run_upi_big_data_pipeline.py
