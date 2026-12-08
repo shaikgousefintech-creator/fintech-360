@@ -714,9 +714,14 @@ Business findings and dashboard metrics represent the synthetic datasets and sho
 
 # Author
 
-**FINTECH 360°**
-An end-to-end financial data engineering, analytics, and business intelligence portfolio project.
+**Shaik Gouse Basha**
 
-**GitHub Repository:**
+Aspiring Data Engineer | Fintech Domain | Data Engineering, Big Data Analytics & Business Intelligence
 
-https://github.com/shaikgousefintech-creator/fintech-360
+FINTECH 360° is an end-to-end financial data engineering portfolio project developed by Shaik Gouse Basha, covering UPI Payments, Mutual Funds, Digital Gold, and Cash Loans.
+
+**GitHub:** https://github.com/shaikgousefintech-creator
+
+**LinkedIn:** https://www.linkedin.com/in/gouse-basha-shaik-5653a33b2/
+
+**Portfolio:** https://gouse-portfolio.vercel.app/
